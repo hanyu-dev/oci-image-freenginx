@@ -1,15 +1,16 @@
 ARG ALPINE_BASE_VERSION=3.24.3
 ARG ALPINE_BASE_HASH=be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
 
-ARG UID=65532
-ARG GID=65532
-
 FROM docker.io/library/alpine:${ALPINE_BASE_VERSION}@sha256:${ALPINE_BASE_HASH} AS downloader
+
+ARG IMAGE_VCS_DATE_EPOCH
+ENV SOURCE_DATE_EPOCH=${IMAGE_VCS_DATE_EPOCH}
 
 RUN <<'EOF'
 set -e
-apk add --no-cache ca-certificates=20261020-r0
-apk add --no-cache git=2.54.0-r0
+apk add --no-cache \
+	ca-certificates=20261020-r0 \
+	git=2.54.0-r0
 rm -rf /var/lib/apk/tmp/* /var/cache/apk/* /var/log/apk.log
 EOF
 
@@ -144,19 +145,20 @@ RUN git apply --whitespace=nowarn ./patches/*.patch
 
 FROM docker.io/library/alpine:${ALPINE_BASE_VERSION}@sha256:${ALPINE_BASE_HASH} AS builder
 
+ARG IMAGE_VCS_DATE_EPOCH
+ENV SOURCE_DATE_EPOCH=${IMAGE_VCS_DATE_EPOCH}
+
 RUN <<'EOF'
 set -e
-apk add --no-cache build-base=0.5-r4
-apk add --no-cache cmake=4.2.3-r0
-apk add --no-cache perl-dev=5.42.2-r1
-apk add --no-cache linux-headers=7.0.0-r1
+apk add --no-cache \
+	build-base=0.5-r4 \
+	cmake=4.2.3-r0 \
+	perl-dev=5.42.2-r1 \
+	linux-headers=7.0.0-r1
 rm -rf /var/lib/apk/tmp/* /var/cache/apk/* /var/log/apk.log
 EOF
 
 COPY --from=downloader /src /src
-
-ARG SOURCE_DATE_EPOCH
-ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 
 # === install: zlib-ng ===
 
@@ -267,8 +269,8 @@ LABEL org.opencontainers.image.title="freenginx" \
     org.opencontainers.image.version=${IMAGE_FREENGINX_VERSION}-r${IMAGE_BUILD_REVISION} \
     org.opencontainers.image.revision=${IMAGE_VCS_REV}
 
-ARG UID
-ARG GID
+ARG UID=65532
+ARG GID=65532
 
 COPY --from=builder --chown="${UID}:${GID}" --chmod=775 /opt/freenginx /opt/freenginx
 

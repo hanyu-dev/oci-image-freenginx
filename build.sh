@@ -96,7 +96,8 @@ tag="localhost/${IMAGE_NAME}:build-${arch}"
 buildah build \
 	--no-cache \
 	--jobs=1 \
-	--timestamp=${IMAGE_VCS_DATE_EPOCH} \
+	--timestamp=$IMAGE_VCS_DATE_EPOCH \
+	--build-arg IMAGE_VCS_DATE_EPOCH=$IMAGE_VCS_DATE_EPOCH \
 	--build-arg IMAGE_VCS_DATE=$IMAGE_VCS_DATE \
 	--build-arg IMAGE_VCS_REV=$IMAGE_VCS_REV \
 	--build-arg IMAGE_DEP_PCRE_VERSION=$IMAGE_DEP_PCRE_VERSION \
