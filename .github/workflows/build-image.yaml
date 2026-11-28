@@ -25,9 +25,9 @@ env:
   # See https://github.com/aperezdc/ngx-fancyindex/tags
   IMAGE_DEP_NGX_FANCYINDEX_VERSION: 0.6.0
   IMAGE_DEP_NGX_FANCYINDEX_COMMIT: 70311f239ec1e88ff79c669d126d08532ddb8554
-  # See https://github.com/freeNginx/nginx/tags
-  IMAGE_FREENGINX_VERSION: 1.31.5
-  IMAGE_FREENGINX_COMMIT: ae516e1407fcd9ee5677ff5afcd7d81025836109
+  # See https://github.com/freenginx/nginx/tags
+  IMAGE_FREENGINX_VERSION: 1.31.6
+  IMAGE_FREENGINX_COMMIT: 699ef732a6f9850ae93c5bbd0103f845e87a5bf5
   IMAGE_BUILD_REVISION: 0
   # See https://quay.io/repository/buildah/stable?tab=tags
   IMAGE_BUILDAH_VERSION: 1.46.1-immutable
