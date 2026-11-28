@@ -153,7 +153,7 @@ set -e
 apk add --no-cache \
 	build-base=0.5-r4 \
 	cmake=4.2.3-r0 \
-	perl-dev=5.42.2-r1 \
+	perl-dev=5.42.3-r0 \
 	linux-headers=7.0.0-r1
 rm -rf /var/lib/apk/tmp/* /var/cache/apk/* /var/log/apk.log
 EOF
