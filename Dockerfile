@@ -10,7 +10,7 @@ RUN <<'EOF'
 set -e
 apk add --no-cache \
 	ca-certificates=20261020-r0 \
-	git=2.54.0-r0
+	git=2.54.1-r0
 rm -rf /var/lib/apk/tmp/* /var/cache/apk/* /var/log/apk.log
 EOF
 
