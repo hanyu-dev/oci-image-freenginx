@@ -28,7 +28,7 @@ env:
   # See https://github.com/freenginx/nginx/tags
   IMAGE_FREENGINX_VERSION: 1.31.6
   IMAGE_FREENGINX_COMMIT: 699ef732a6f9850ae93c5bbd0103f845e87a5bf5
-  IMAGE_BUILD_REVISION: 0
+  IMAGE_BUILD_REVISION: 1
   # See https://quay.io/repository/buildah/stable?tab=tags
   IMAGE_BUILDAH_VERSION: 1.46.1-immutable
   IMAGE_BUILDAH_DIGEST: 12132e724a8a5c7e6970c3fced03f3db6c8077d9afa08803df274df4cf3de846
